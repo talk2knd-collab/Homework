@@ -1,0 +1,54 @@
+import pgzrun
+from pygame import Rect
+from random import randint
+
+WIDTH = 800
+HEIGHT = 800
+
+BASE_B = randint(120,255)
+
+def triangle(p1,p2,p3,color):
+    screen.draw.line(p1,p2,color)
+    screen.draw.line(p2,p3,color)
+    screen.draw.line(p3,p1,color)
+
+def draw():
+    screen.clear()
+
+    screen.draw.filled_circle((240,60),25,(255,230,80))
+
+    triangle((0,220),(70,130),(140,220),(70,80,90))
+    triangle((120,220),(200,120),(300,220),(70,80,90))
+
+    def tree(x,y):
+        triangle((x,y),(x-20,y+40),(x+20,y+40),(0,140,40))
+        triangle((x,y+15),(x-18,y+55),(x+18,y+55),(0,110,30))
+        t = Rect((x-4,y+55),(8,20))
+        screen.draw.filled_rect(t,(120,70,20))
+
+    tree(40,160)
+    tree(85,165)
+    tree(130,155)
+
+    h = Rect((180,165),(70,50))
+    screen.draw.filled_rect(h,(200,150,110))
+
+    triangle((175,165),(215,130),(255,165),(150,60,60))
+
+    d = Rect((205,185),(20,30))
+    screen.draw.filled_rect(d,(90,60,40))
+
+    body = Rect((60,245),(60,20))
+    screen.draw.filled_rect(body,(30,90,200))
+
+    top = Rect((73,232),(35,15))
+    screen.draw.filled_rect(top,(20,70,180))
+
+    screen.draw.filled_circle((78,265),8,(20,20,20))
+    screen.draw.filled_circle((112,265),8,(20,20,20))
+
+def update():
+    pass
+
+pgzrun.go()
+
